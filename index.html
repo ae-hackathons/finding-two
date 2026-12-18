@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding two good items</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102337;color:#faf6eb;font:19px/1.45 system-ui}main{max-width:1080px;margin:auto;padding:5vh 5vw 60px}header,nav,.row,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{letter-spacing:2px;text-transform:uppercase;font:15px monospace;color:#ffbf86}a{color:inherit}h1{font:normal clamp(46px,7vw,80px)/1.08 Georgia;margin:48px 0 15px;letter-spacing:-2px}p{color:#cfdae5;max-width:740px;margin:12px 0 30px}button,select{font:inherit;color:inherit;background:#162e46;border:1px solid #668099;border-radius:9px;padding:8px 15px;cursor:pointer}#items{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}#items button{width:50px;padding:11px 0;font-weight:600}button[aria-pressed=true],#next{background:#ffbf86;color:#102337;border-color:#ffbf86}section{border-top:1px solid #557085;padding:20px 0}#result{font:normal 32px Georgia;color:#ffbf86}.row{border-bottom:1px solid #3a5066;padding:9px 0;font-size:17px}.row span{flex:1}strong{color:#ffbf86}summary{cursor:pointer;margin:24px 0}footer{font-size:15px;color:#abc0d6}label[hidden]{display:none}
+</style>
+<main><header>Gupta &amp; Katona / Problem 3<nav><a href="https://github.com/ae-hackathons/finding-two">Proof</a><a href="https://link.springer.com/content/pdf/10.1007/s42519-026-00560-9.pdf#page=6">Paper</a></nav></header>
+<h1>Finding two good items</h1><p>Find two good items among seven, or report how many exist if there are fewer. Every answer is truthful. Six questions always suffice.</p>
+<b>Choose the good items</b>
+<div id="items"></div>
+<section><label id="setting">Flip answer <select id="lie"><option value="0">None</option></select></label><nav><button id="clear">Empty set</button><button id="reset">Reset</button></nav></section>
+<section><div id="result" aria-live="polite"></div><nav><button id="next">Next question</button><button id="finish">Run all</button></nav></section>
+<div id="log"></div>
+<details><summary>Why is this optimal?</summary><p>Five tests would leave four after the first no. Five remaining items need all 16 endings, but no next test can divide them evenly. That leaves at most four items after no, so at least 18 cases would need to fit into 16 endings after yes. Two binary searches suffice in six.</p></details>
+<footer>Each question asks whether at least one item in the listed group is good. The formal proof covers arbitrary adaptive group tests. <a href="https://github.com/ae-hackathons/finding-two/blob/main/README.md">Read the argument</a>.</footer></main>
+<script src="search.js"></script><script>
+const el=id=>document.getElementById(id), n=7, startMask=n===15?2052:36
+let mask=startMask, shown=0
+el('setting').hidden=n!==15
+for(let i=1;i<=8;i++)el('lie').add(new Option(i,i))
+el('lie').value=n===15?2:0
+for(let i=0;i<n;i++){
+ const btn=document.createElement('button');btn.textContent=i+1
+ btn.onclick=()=>{mask^=1<<i;refresh()};el('items').append(btn)
+}
+function refresh(count=0){
+ Array.from(el('items').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(mask&(1<<i)))))
+ const {result,steps}=run(mask,+el('lie').value)
+ shown=Math.min(steps.length,count)
+ const done=shown===steps.length
+ el('next').disabled=el('finish').disabled=done
+ el('result').textContent=done?(result.length?'Found '+result.join(' and '):'No good items')+' in '+shown+' tests':shown+' of '+(n===15?8:6)+' tests used'
+ el('log').innerHTML=steps.slice(0,shown).map(([q,a,f],i)=>'<div class="row">'+(i+1)+'<span>Any good in '+q+'?</span><strong>'+(f?'Flipped · ':'')+(a?'Yes':'No')+'</strong></div>').join('')
+}
+el('next').onclick=()=>refresh(shown+1);el('finish').onclick=()=>refresh(8)
+el('reset').onclick=()=>{mask=startMask;el('lie').value=n===15?2:0;refresh()}
+el('clear').onclick=()=>{mask=0;refresh()};el('lie').onchange=()=>refresh();refresh()
+</script></html>

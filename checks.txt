@@ -1,0 +1,4 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking Two.lean
+'Two.exactFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+128 cases passed. Worst depth 6
