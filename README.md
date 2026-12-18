@@ -36,3 +36,11 @@ lake build
 ```
 
 The JavaScript tests enumerate the demo inputs. The Lean proof covers arbitrary adaptive strategies in the stated family. The checked declarations use only propext, Classical.choice and Quot.sound. See checks.txt for the local compiler output using a cached mathlib v4.19.0.
+
+## General calculation
+
+The [exact finite solver](METHOD.md) handles arbitrary input sizes, target counts and lie budgets. Lean proves its correctness and minimality. It is exponential and practical only on small inputs. The demo and family proofs above are independent of this solver.
+
+## All target counts with fixed tests and truthful answers
+
+[Fixed.lean](Fixed.lean) proves exactly n nonadaptive tests are necessary and sufficient for every positive target g. Test each item individually for the upper bound. For the lower bound, consider any nonempty set of good items. If the solver names g items, deleting a named item must change an answer. If the solver reports a count, deleting any good item must change an answer. Every deletion in this sequence therefore loses at least one yes and can never gain one. There are n deletions starting from the full universe. This is a direct extension of a standard deletion argument, with limited novelty. See [the Lean log](fixed-checks.txt).

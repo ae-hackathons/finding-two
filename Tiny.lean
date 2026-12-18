@@ -1,0 +1,31 @@
+import Solver
+open Audit Finset
+#eval optimum (range 0) 0 0
+#eval optimum (range 0) 1 0
+#eval optimum (range 1) 0 0
+#eval optimum (range 1) 1 0
+#eval optimum (range 1) 2 0
+#eval optimum (range 2) 0 0
+#eval optimum (range 2) 1 0
+#eval optimum (range 2) 2 0
+#eval optimum (range 2) 3 0
+#eval optimum (range 3) 0 0
+#eval optimum (range 3) 1 0
+#eval optimum (range 3) 2 0
+#eval optimum (range 3) 3 0
+#eval optimum (range 3) 4 0
+#eval optimum (range 4) 0 0
+#eval optimum (range 4) 1 0
+#eval optimum (range 4) 2 0
+#eval optimum (range 4) 3 0
+#eval optimum (range 4) 4 0
+#eval optimum (range 4) 5 0
+#eval optimum (range 0) 0 1
+#eval optimum (range 0) 1 1
+#eval optimum (range 1) 0 1
+#eval optimum (range 1) 1 1
+#eval optimum (range 1) 2 1
+#eval optimum (range 2) 0 1
+#eval optimum (range 2) 1 1
+#eval optimum (range 2) 2 1
+#eval optimum (range 2) 3 1

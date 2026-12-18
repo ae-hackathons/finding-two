@@ -1,6 +1,6 @@
 name = "finding_two"
 version = "0.1.0"
-defaultTargets = ["Two"]
+defaultTargets = ["Two", "Solver", "Fixed"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,9 @@ rev = "v4.19.0"
 [[lean_lib]]
 name = "Two"
 
+
+[[lean_lib]]
+name = "Solver"
+
+[[lean_lib]]
+name = "Fixed"
