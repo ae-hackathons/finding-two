@@ -94,3 +94,24 @@ We have not established publication priority. The lower bound also relates to cl
 
 https://github.com/ae-hackathons/finding-two/blob/main/checks.txt
 
+## Formal proof in Lean 4
+
+[Slides 9–11](talk.pdf#page=9) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
+### 9. Why two items require distinct endings
+
+Each pair forces its own output. Two different singletons cannot share a path, since their union would follow it too and make a count of one wrong. Five items give 16 cases, but no first test can split them eight and eight.
+
+The no branch leaves a smaller unrestricted universe. Three remaining items give seven cases and four give eleven. Seven items therefore leave at least eighteen yes cases for sixteen endings at depth five.
+
+### 10. The obstruction repeats at larger sizes
+
+Let N = 2ʲ with j ≥ 3. For 2N − 1 items, a tree of depth 2j + 1 can allocate at most 3N²/2 endings to yes and no-then-yes together. Two no replies must leave at least N − 1 items with just 2j − 1 tests.
+
+Subtracting the cases for N − 2 items from that remaining count gives N/2 − 1, which is positive. Induction rules out this depth. The construction below starts two successive binary searches.
+
+### 11. Two binary searches meet the bound
+
+Allow one extra candidate for an empty set and halve the candidates at each question. After finding one item, remove it and search all remaining items. The lower bound rules out one fewer test.
+
+Lean uses j = k + 3. A leaf may name two good items or report the count zero or one. Every reply must be truthful.

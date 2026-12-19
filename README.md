@@ -1,5 +1,9 @@
 # Finding two good items
 
+**Formal proof in Lean 4**
+
+[Slides 9–11](talk.pdf#page=9) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
 [Run the demo](https://ae-hackathons.github.io/finding-two/) · [Speaker notes](TALK.md) · [Slides](talk.pptx) · [Lean and test output](checks.txt)
 
 Each truthful test asks whether a chosen group contains at least one good item. Adapt the next test to previous answers. Name any two good items, or report the count if there are fewer than two. The number of good items is unrestricted.
